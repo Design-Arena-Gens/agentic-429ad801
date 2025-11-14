@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurelia Resort Concierge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ivory: "#FAFAFA",
+              charcoal: "#111827",
+              midnight: "#0F172A",
+              champagne: "#D4AF37",
+              "champagne-soft": "#F7E7CE",
+            },
+            fontFamily: {
+              sans: ["'DM Sans'", "ui-sans-serif", "system-ui"],
+              display: ["'Playfair Display'", "serif"],
+            },
+            boxShadow: {
+              gold: "0 25px 50px -12px rgba(212, 175, 55, 0.35)",
+              "xl-soft": "0 18px 40px rgba(15, 23, 42, 0.25)",
+            },
+            backgroundImage: {
+              grain:
+                "radial-gradient(circle at 1px 1px, rgba(15,23,42,0.05) 1px, transparent 0)",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="min-h-screen bg-ivory bg-grain [background-size:20px_20px] text-slate-800 antialiased"
+  >
+    <div class="mx-auto max-w-6xl px-6 pb-32 pt-16">
+      <header class="flex flex-col gap-y-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p class="font-display text-sm uppercase tracking-[0.5em] text-slate-400">
+            Aurelia Grand Resort
+          </p>
+          <h1 class="mt-3 font-display text-4xl tracking-tight text-midnight md:text-5xl">
+            Private Digital Concierge
+          </h1>
+          <p class="mt-4 max-w-xl text-lg text-slate-600">
+            A bespoke experience architected for discerning guests. Effortlessly orchestrate your
+            stay with curated itineraries, discreet service requests, and on-demand lifestyle
+            management.
+          </p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div
+            class="rounded-full border border-white/40 bg-gradient-to-br from-midnight via-charcoal to-slate-900 px-5 py-3 text-right text-slate-100 shadow-xl shadow-black/20"
+          >
+            <p class="text-xs uppercase tracking-[0.4em] text-slate-300">Concierge Status</p>
+            <p class="mt-1 font-medium text-amber-300">
+              On Duty ·
+              <span class="tracking-tight">Marina</span>
+            </p>
+          </div>
+          <button
+            id="callConciergeBtn"
+            class="group flex items-center gap-3 rounded-full border border-amber-500/60 bg-gradient-to-br from-amber-200 via-amber-300 to-amber-400 px-6 py-3 font-medium text-charcoal transition hover:-translate-y-1 hover:shadow-gold"
+          >
+            <span class="text-sm uppercase tracking-[0.3em]">Call Now</span>
+            <span
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-amber-500 bg-amber-300/90 shadow-inner transition group-hover:scale-105"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                class="h-4 w-4 text-charcoal"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M4.75 6.75l3 1.5-1.5 3a12.878 12.878 0 006.5 6.5l3-1.5 1.5 3a1.12 1.12 0 01-.5 1.5c-1.4.7-3.2.7-5.5-.6a18.82 18.82 0 01-7.4-7.4c-1.3-2.3-1.3-4.1-.6-5.5a1.12 1.12 0 011.5-.5z"
+                />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <main class="mt-20 space-y-16">
+        <section
+          class="grid gap-6 rounded-3xl border border-slate-200/70 bg-white/70 p-8 shadow-xl shadow-slate-300/25 backdrop-blur-md md:grid-cols-[1.6fr_1fr]"
+        >
+          <div class="flex flex-col justify-between">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+              <p class="text-xs uppercase tracking-[0.4em] text-slate-400">Tonight's Highlights</p>
+            </div>
+            <h2 class="mt-4 font-display text-3xl text-midnight md:text-4xl">
+              A perfectly orchestrated evening awaits
+            </h2>
+            <div class="mt-6 space-y-4">
+              <article
+                class="flex items-center justify-between rounded-2xl border border-slate-200 bg-ivory/80 px-5 py-4"
+              >
+                <div>
+                  <p class="text-xs uppercase tracking-[0.35em] text-slate-400">19:00 · Marina Deck</p>
+                  <h3 class="mt-1 font-medium text-midnight">
+                    Champagne Welcome &amp; Signature Sunset Ritual
+                  </h3>
+                </div>
+                <button
+                  class="rounded-full border border-amber-500/50 px-4 py-2 text-xs uppercase tracking-[0.35em] text-amber-600 transition hover:bg-amber-400/10"
+                  data-add-to-itinerary="Champagne Welcome"
+                >
+                  Reserve
+                </button>
+              </article>
+              <article
+                class="flex items-center justify-between rounded-2xl border border-slate-200 bg-ivory/80 px-5 py-4"
+              >
+                <div>
+                  <p class="text-xs uppercase tracking-[0.35em] text-slate-400">
+                    21:30 · Chef's Atelier
+                  </p>
+                  <h3 class="mt-1 font-medium text-midnight">
+                    Seven-Course Tasting &amp; Wine Pairing by Chef Elara Cove
+                  </h3>
+                </div>
+                <button
+                  class="rounded-full border border-amber-500/50 px-4 py-2 text-xs uppercase tracking-[0.35em] text-amber-600 transition hover:bg-amber-400/10"
+                  data-add-to-itinerary="Chef's Atelier Tasting"
+                >
+                  Waitlist
+                </button>
+              </article>
+            </div>
+          </div>
+          <div
+            class="rounded-3xl border border-amber-500/50 bg-gradient-to-br from-midnight via-charcoal to-slate-900 p-6 text-slate-100 shadow-xl-soft"
+          >
+            <p class="text-xs uppercase tracking-[0.4em] text-slate-300">Private Butler Service</p>
+            <h3 class="mt-3 font-display text-2xl text-white">Schedule an instant arrangement</h3>
+            <p class="mt-4 text-sm text-slate-200">
+              Marina and her team are on standby to coordinate bespoke amenities, transfers, and
+              curated experiences with a single tap.
+            </p>
+            <button
+              id="openRequestModal"
+              class="mt-6 w-full rounded-full border border-amber-400/60 bg-amber-300/20 px-4 py-3 text-sm font-medium text-amber-200 transition hover:bg-amber-200/30"
+            >
+              Compose Personal Request
+            </button>
+          </div>
+        </section>
+
+        <section class="grid gap-6 md:grid-cols-2">
+          <div class="flex h-full flex-col rounded-3xl border border-slate-200 bg-white/70 p-8 shadow-xl shadow-slate-200/40 backdrop-blur">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-2xl text-midnight">Curated Experiences</h2>
+              <select
+                id="categorySelect"
+                class="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm text-slate-600"
+              >
+                <option value="all">All</option>
+                <option value="wellness">Wellness</option>
+                <option value="adventure">Discovery</option>
+                <option value="culinary">Culinary</option>
+                <option value="culture">Culture</option>
+              </select>
+            </div>
+            <div id="experienceGrid" class="mt-6 grid flex-1 grid-cols-1 gap-4">
+              <!-- Experiences rendered via JS -->
+            </div>
+            <button
+              id="refreshExperiences"
+              class="mt-6 flex items-center justify-center gap-2 rounded-full border border-slate-200 px-5 py-3 text-sm text-slate-600 transition hover:bg-slate-100/70"
+            >
+              <span>Refresh Inspirations</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                class="h-4 w-4"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M20.25 12A8.25 8.25 0 006.75 6.339M3.75 12a8.25 8.25 0 0113.5-5.661M3.75 12h3m9.75 6.661A8.214 8.214 0 0017.25 12h3M6.75 17.661A8.214 8.214 0 006.75 12"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div class="grid gap-6">
+            <div class="rounded-3xl border border-slate-200 bg-white/70 p-8 shadow-xl shadow-slate-200/40 backdrop-blur">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display text-2xl text-midnight">Personal Itinerary</h2>
+                <span class="text-xs uppercase tracking-[0.35em] text-slate-400"
+                  >Suite 11 · 2 guests</span
+                >
+              </div>
+              <ul id="itineraryList" class="mt-6 space-y-4">
+                <!-- Itinerary items -->
+              </ul>
+              <button
+                id="optimizeItinerary"
+                class="mt-6 w-full rounded-full border border-amber-500/60 bg-amber-400/10 px-5 py-3 text-sm font-medium text-amber-600 transition hover:bg-amber-400/20"
+              >
+                Optimize Flow
+              </button>
+            </div>
+            <div
+              class="rounded-3xl border border-amber-500/60 bg-gradient-to-br from-midnight to-charcoal p-8 text-slate-100 shadow-xl"
+            >
+              <div class="flex items-center justify-between">
+                <h2 class="font-display text-2xl text-white">Signature Transfers</h2>
+                <span class="rounded-full border border-amber-400/60 px-3 py-1 text-xs uppercase tracking-[0.35em] text-amber-200"
+                  >Available</span
+                >
+              </div>
+              <p class="mt-4 text-sm text-slate-200">
+                Helicopter, yacht, and chauffeured Bentley operations are coordinated in real-time.
+                Request vehicles, launch scenic flights, or arrange discreet island transfers.
+              </p>
+              <div class="mt-6 space-y-3">
+                <button
+                  class="group flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-left transition hover:bg-white/10"
+                  data-transfer="Helipad Departure"
+                >
+                  <div>
+                    <p class="text-xs uppercase tracking-[0.35em] text-slate-300">Helipad</p>
+                    <p class="mt-1 font-medium text-white">Sunset Twin Otter Flight to Azure Coves</p>
+                  </div>
+                  <span
+                    class="rounded-full border border-amber-200/60 px-3 py-1 text-xs text-amber-200 transition group-hover:bg-amber-200 group-hover:text-midnight"
+                    >Secure</span
+                  >
+                </button>
+                <button
+                  class="group flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-left transition hover:bg-white/10"
+                  data-transfer="Private Yacht"
+                >
+                  <div>
+                    <p class="text-xs uppercase tracking-[0.35em] text-slate-300">Marina</p>
+                    <p class="mt-1 font-medium text-white">
+                      Midnight Manta Ray Voyage aboard L'Etoile
+                    </p>
+                  </div>
+                  <span
+                    class="rounded-full border border-amber-200/60 px-3 py-1 text-xs text-amber-200 transition group-hover:bg-amber-200 group-hover:text-midnight"
+                    >Reserve</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid gap-6 md:grid-cols-[1.2fr_1fr]">
+          <div class="rounded-3xl border border-slate-200 bg-white/70 p-8 shadow-xl shadow-slate-200/40 backdrop-blur">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-2xl text-midnight">Concierge Messaging Salon</h2>
+              <span class="text-xs uppercase tracking-[0.35em] text-slate-400"
+                >Encrypted Channel</span
+              >
+            </div>
+            <div
+              id="chatWindow"
+              class="mt-6 h-72 overflow-y-auto rounded-2xl border border-slate-200 bg-ivory/60 p-4 text-sm text-slate-700"
+            >
+              <!-- Messages -->
+            </div>
+            <div class="mt-4 flex gap-3">
+              <input
+                id="chatInput"
+                type="text"
+                placeholder="Compose a discreet request…"
+                class="flex-1 rounded-full border border-slate-200 bg-white/90 px-5 py-3 text-sm text-slate-700 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-400/40"
+              />
+              <button
+                id="sendChat"
+                class="rounded-full border border-amber-500/60 bg-amber-400/20 px-6 py-3 text-sm font-medium text-amber-600 transition hover:bg-amber-400/30"
+              >
+                Send
+              </button>
+            </div>
+          </div>
+
+          <div class="flex h-full flex-col gap-6">
+            <div class="rounded-3xl border border-slate-200 bg-white/70 p-6 shadow-xl shadow-slate-200/40 backdrop-blur">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-xl text-midnight">Wellness Atelier</h3>
+                <span class="text-xs uppercase tracking-[0.35em] text-slate-400"
+                  >Tailored 60-120 min</span
+                >
+              </div>
+              <form id="wellnessForm" class="mt-4 space-y-4 text-sm text-slate-600">
+                <label class="block space-y-2">
+                  <span>Preferred Focus</span>
+                  <select
+                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-400/30"
+                    name="focus"
+                  >
+                    <option value="deep-relaxation">Deep Relaxation &amp; Sound Therapy</option>
+                    <option value="detox">Revitalizing Detox Hammam</option>
+                    <option value="biohacking">Biohacking Regeneration Suite</option>
+                  </select>
+                </label>
+                <label class="block space-y-2">
+                  <span>Ideal Timeslot</span>
+                  <input
+                    type="datetime-local"
+                    name="timeslot"
+                    class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-400/30"
+                  />
+                </label>
+                <label class="block space-y-2">
+                  <span>Atmosphere Notes</span>
+                  <textarea
+                    name="notes"
+                    rows="3"
+                    class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-400/30"
+                    placeholder="Champagne welcome, jasmine scent palette, oceanic soundtrack…"
+                  ></textarea>
+                </label>
+                <button
+                  type="submit"
+                  class="w-full rounded-full border border-amber-500/60 bg-amber-400/10 px-5 py-3 text-sm font-medium text-amber-600 transition hover:bg-amber-400/20"
+                >
+                  Submit Request
+                </button>
+              </form>
+            </div>
+
+            <div class="rounded-3xl border border-slate-200 bg-white/70 p-6 shadow-xl shadow-slate-200/40 backdrop-blur">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-xl text-midnight">Dining Intelligence</h3>
+                <span class="text-xs uppercase tracking-[0.35em] text-slate-400"
+                  >Chef Availability</span
+                >
+              </div>
+              <ul id="diningSlots" class="mt-4 space-y-3 text-sm text-slate-600"></ul>
+              <button
+                id="curateMenu"
+                class="mt-4 w-full rounded-full border border-slate-300 px-5 py-3 text-sm transition hover:bg-slate-100/70"
+              >
+                Curate Private Menu
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="rounded-3xl border border-slate-200 bg-white/70 p-8 shadow-xl shadow-slate-200/40 backdrop-blur">
+          <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <h2 class="font-display text-2xl text-midnight">Suite Preferences &amp; Ambience</h2>
+            <div class="flex flex-wrap gap-3">
+              <button
+                class="rounded-full border border-slate-200 px-4 py-2 text-xs uppercase tracking-[0.35em] text-slate-500 transition hover:bg-slate-100/70"
+                data-ambience="Evening Glow"
+              >
+                Evening Glow
+              </button>
+              <button
+                class="rounded-full border border-slate-200 px-4 py-2 text-xs uppercase tracking-[0.35em] text-slate-500 transition hover:bg-slate-100/70"
+                data-ambience="Ocean Serenade"
+              >
+                Ocean Serenade
+              </button>
+              <button
+                class="rounded-full border border-slate-200 px-4 py-2 text-xs uppercase tracking-[0.35em] text-slate-500 transition hover:bg-slate-100/70"
+                data-ambience="Celestial Night"
+              >
+                Celestial Night
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-6 grid gap-6 md:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-ivory/80 p-5 shadow">
+              <p class="text-xs uppercase tracking-[0.35em] text-slate-400">Lighting</p>
+              <p class="mt-2 font-medium text-midnight">Amber Candlelight</p>
+              <div class="mt-4 flex items-center gap-3">
+                <input type="range" min="0" max="100" value="65" class="flex-1 accent-amber-500" />
+                <span class="text-xs uppercase tracking-[0.35em] text-slate-500">65%</span>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-ivory/80 p-5 shadow">
+              <p class="text-xs uppercase tracking-[0.35em] text-slate-400">Soundscape</p>
+              <p class="mt-2 font-medium text-midnight">Mediterranean Strings</p>
+              <div class="mt-4 flex items-center gap-3">
+                <input type="range" min="0" max="100" value="45" class="flex-1 accent-amber-500" />
+                <span class="text-xs uppercase tracking-[0.35em] text-slate-500">45%</span>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-ivory/80 p-5 shadow">
+              <p class="text-xs uppercase tracking-[0.35em] text-slate-400">Aromatics</p>
+              <p class="mt-2 font-medium text-midnight">White Tahitian Gardenia</p>
+              <div class="mt-4 flex items-center gap-3">
+                <input type="range" min="0" max="100" value="35" class="flex-1 accent-amber-500" />
+                <span class="text-xs uppercase tracking-[0.35em] text-slate-500">35%</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 rounded-2xl border border-amber-500/40 bg-amber-100/40 p-6 text-sm text-amber-700">
+            <p class="font-medium">Curated Atmosphere</p>
+            <p id="ambienceStatus" class="mt-1 text-slate-600">
+              The suite currently reflects "Evening Glow" with warm lighting, soft cello harmonics,
+              and a subtle champagne mist.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="mt-24 flex flex-col items-center gap-2 text-center text-xs uppercase tracking-[0.45em] text-slate-400">
+        <p>© Aurelia Grand Resort · Private Members Only</p>
+        <p>Concierge code: AG-RV11 · Secure Channel</p>
+      </footer>
+    </div>
+
+    <div
+      id="requestModal"
+      class="fixed inset-0 z-40 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm transition"
+    >
+      <div class="relative max-w-lg rounded-3xl border border-amber-500/50 bg-white p-8 shadow-2xl shadow-black/30">
+        <button
+          id="closeRequestModal"
+          class="absolute right-4 top-4 rounded-full border border-slate-200 bg-slate-50/80 p-2 text-slate-500 transition hover:bg-slate-100"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" class="h-4 w-4">
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.4"
+              d="M15 5L5 15M5 5l10 10"
+            />
+          </svg>
+        </button>
+        <h3 class="font-display text-2xl text-midnight">Compose a Personal Request</h3>
+        <p class="mt-2 text-sm text-slate-500">
+          Marina will review instantly. Indicate any preferences, timings, or atmosphere notes.
+        </p>
+        <form id="requestForm" class="mt-6 space-y-5 text-sm text-slate-600">
+          <label class="block space-y-2">
+            <span>Service Category</span>
+            <select
+              name="category"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-400/30"
+            >
+              <option value="wellness">Wellness &amp; Spa Rituals</option>
+              <option value="dining">Culinary &amp; Mixology</option>
+              <option value="excursions">Private Excursions</option>
+              <option value="suite">Suite Enhancements</option>
+              <option value="transfers">Transfers &amp; Arrivals</option>
+            </select>
+          </label>
+          <label class="block space-y-2">
+            <span>Preferred Timing</span>
+            <input
+              type="datetime-local"
+              name="time"
+              class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-400/30"
+            />
+          </label>
+          <label class="block space-y-2">
+            <span>Details &amp; Elegance Notes</span>
+            <textarea
+              name="details"
+              rows="4"
+              placeholder="Champagne caviar pairing for two, terrace candle staging, Bossa Nova acoustic duo…"
+              class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-400/30"
+            ></textarea>
+          </label>
+          <button
+            type="submit"
+            class="w-full rounded-full border border-amber-500/60 bg-amber-400/10 px-5 py-3 text-sm font-medium text-amber-600 transition hover:bg-amber-400/20"
+          >
+            Submit to Concierge
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="toast"
+      class="pointer-events-none fixed bottom-6 right-6 z-50 hidden w-80 rounded-2xl border border-amber-500/50 bg-white/95 p-4 text-sm text-slate-700 shadow-2xl shadow-amber-500/20"
+    ></div>
+
+    <script>
+      const experiences = [
+        {
+          name: "Auric Lagoon Serenity Cruise",
+          description:
+            "Private floating spa pavilion with infrared loungers, champagne pairing, and live harpist.",
+          time: "Tomorrow · 17:30",
+          category: "wellness",
+        },
+        {
+          name: "Cascara Reserve Wine Salon",
+          description:
+            "Sommelier-led tasting of rare vintages, paired with artisan truffle amuse-bouches.",
+          time: "Tonight · 22:00",
+          category: "culinary",
+        },
+        {
+          name: "Stellar Observatory Dinner",
+          description:
+            "Omakase dinner beneath a retractable observatory dome with live astronomer narration.",
+          time: "Friday · 20:00",
+          category: "culinary",
+        },
+        {
+          name: "Azure Reef Immersion Dive",
+          description:
+            "Marine biologist-guided reef exploration with underwater photography concierge.",
+          time: "Thursday · 09:00",
+          category: "adventure",
+        },
+        {
+          name: "Maison Perfumery Atelier",
+          description:
+            "Craft a bespoke scent profile with our resident perfumer using rare botanicals.",
+          time: "Saturday · 16:00",
+          category: "culture",
+        },
+        {
+          name: "Aerial Sunset Soirée",
+          description:
+            "Private sunset flight with curated tasting menu and musician serenade above the atoll.",
+          time: "Daily · 18:45",
+          category: "adventure",
+        },
+      ];
+
+      const diningOptions = [
+        {
+          name: "Chef's Atelier · Aurum Menu",
+          status: "2 seats",
+          detail: "Seven-course degustation · 21:30",
+        },
+        {
+          name: "Lagoon Pavilion · Coral Harvest",
+          status: "Private Cabana",
+          detail: "Sunset dining · 19:00",
+        },
+        {
+          name: "Sky Lounge · Celestial Pairing",
+          status: "Waitlist",
+          detail: "Sommelier pairing · 22:30",
+        },
+      ];
+
+      const toastEl = document.getElementById("toast");
+      const itineraryList = document.getElementById("itineraryList");
+      const chatWindow = document.getElementById("chatWindow");
+
+      const itinerarySeed = [
+        {
+          time: "08:30",
+          title: "Sunrise Yoga Pavilion",
+          detail: "Private instructor · Oceanfront · Ginger infusion",
+        },
+        {
+          time: "12:00",
+          title: "Chef's Table Lunch · Solstice Lounge",
+          detail: "Sommelier pairings · Seasonal crudités",
+        },
+        {
+          time: "16:30",
+          title: "Wellness Atelier · Bioharmonic Ritual",
+          detail: "Sound therapy · Quartz bed",
+        },
+      ];
+
+      function renderItinerary(items) {
+        itineraryList.innerHTML = "";
+        items.forEach((item) => {
+          const li = document.createElement("li");
+          li.className =
+            "relative overflow-hidden rounded-2xl border border-slate-200 bg-ivory/80 px-5 py-4";
+          li.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="rounded-full border border-amber-500/60 bg-amber-100/80 px-3 py-1 text-xs uppercase tracking-[0.35em] text-amber-600">${item.time}</span>
+              <div>
+                <p class="font-medium text-midnight">${item.title}</p>
+                <p class="text-xs uppercase tracking-[0.35em] text-slate-400">${item.detail}</p>
+              </div>
+            </div>
+          `;
+          itineraryList.appendChild(li);
+        });
+      }
+
+      function renderExperiences(category = "all") {
+        const grid = document.getElementById("experienceGrid");
+        grid.innerHTML = "";
+
+        experiences
+          .filter((exp) => category === "all" || exp.category === category)
+          .forEach((exp) => {
+            const card = document.createElement("div");
+            card.className =
+              "group flex flex-col rounded-2xl border border-slate-200 bg-ivory/80 p-5 transition hover:border-amber-500/70 hover:shadow-gold";
+            card.innerHTML = `
+              <div class="flex items-center justify-between">
+                <h3 class="font-medium text-midnight">${exp.name}</h3>
+                <span class="text-xs uppercase tracking-[0.35em] text-slate-400">${exp.time}</span>
+              </div>
+              <p class="mt-3 text-sm text-slate-600">${exp.description}</p>
+              <button data-experience="${exp.name}" class="mt-4 w-full rounded-full border border-slate-300 px-4 py-2 text-xs uppercase tracking-[0.35em] text-slate-600 transition group-hover:border-amber-500 group-hover:text-amber-600 group-hover:bg-amber-400/10">
+                Add to itinerary
+              </button>
+            `;
+            grid.appendChild(card);
+          });
+      }
+
+      function renderDiningSlots() {
+        const list = document.getElementById("diningSlots");
+        list.innerHTML = "";
+        diningOptions.forEach((slot) => {
+          const li = document.createElement("li");
+          li.className =
+            "flex items-center justify-between rounded-2xl border border-slate-200 bg-ivory/80 px-4 py-3";
+          li.innerHTML = `
+            <div>
+              <p class="font-medium text-midnight">${slot.name}</p>
+              <p class="text-xs uppercase tracking-[0.35em] text-slate-400">${slot.detail}</p>
+            </div>
+            <span class="rounded-full border border-amber-500/60 px-3 py-1 text-xs uppercase tracking-[0.35em] text-amber-600">${slot.status}</span>
+          `;
+          list.appendChild(li);
+        });
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove("hidden");
+        toastEl.classList.add("animate-fade");
+        toastEl.style.opacity = "1";
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(() => {
+          toastEl.style.opacity = "0";
+          setTimeout(() => {
+            toastEl.classList.add("hidden");
+            toastEl.classList.remove("animate-fade");
+          }, 300);
+        }, 3200);
+      }
+
+      function addChatMessage(text, sender = "guest") {
+        const bubble = document.createElement("div");
+        bubble.className = `mb-4 flex flex-col ${
+          sender === "guest" ? "items-end" : "items-start"
+        }`;
+        const bubbleInner = document.createElement("div");
+        bubbleInner.className = `rounded-2xl px-4 py-3 ${
+          sender === "guest"
+            ? "bg-amber-400/20 text-amber-700 border border-amber-500/40"
+            : "bg-white border border-slate-200 text-slate-700"
+        }`;
+        bubbleInner.textContent = text;
+        bubble.appendChild(bubbleInner);
+        chatWindow.appendChild(bubble);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }
+
+      function initChat() {
+        addChatMessage(
+          "Marina here. I am delighted to assist — shall we prepare the suite for a midnight tasting or arrange a sunrise yacht departure?",
+          "concierge"
+        );
+      }
+
+      function optimizeItinerary() {
+        const optimized = [...itinerarySeed].map((item, index) => {
+          const adjustments = ["· Butler escort scheduled", "· Champagne pairing aligned", "· Spa robe pre-steamed"];
+          return {
+            ...item,
+            detail: `${item.detail} ${adjustments[index] || "· Seamless flow confirmed"}`,
+          };
+        });
+        renderItinerary(optimized);
+        showToast("Itinerary refined · Seamless transitions confirmed.");
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderItinerary(itinerarySeed);
+        renderExperiences();
+        renderDiningSlots();
+        initChat();
+
+        document
+          .getElementById("categorySelect")
+          .addEventListener("change", (event) => renderExperiences(event.target.value));
+
+        document.getElementById("refreshExperiences").addEventListener("click", () => {
+          const sorted = experiences.sort(() => Math.random() - 0.5);
+          renderExperiences(document.getElementById("categorySelect").value);
+          showToast("Inspirations refreshed · Curated for your preferences.");
+        });
+
+        document.getElementById("experienceGrid").addEventListener("click", (event) => {
+          const button = event.target.closest("button[data-experience]");
+          if (!button) return;
+          const experienceName = button.dataset.experience;
+          itinerarySeed.push({
+            time: "Custom",
+            title: experienceName,
+            detail: "Concierge aligning timings & refreshments",
+          });
+          renderItinerary(itinerarySeed);
+          showToast(`${experienceName} added to your bespoke itinerary.`);
+        });
+
+        document.querySelectorAll("button[data-add-to-itinerary]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const label = button.dataset.addToItinerary;
+            itinerarySeed.push({
+              time: "Evening",
+              title: label,
+              detail: "Table dressed · Champagne chilled",
+            });
+            renderItinerary(itinerarySeed);
+            showToast(`${label} reserved · Confirmation arriving shortly.`);
+          });
+        });
+
+        document.querySelectorAll("button[data-transfer]").forEach((button) => {
+          button.addEventListener("click", () => {
+            showToast(`${button.dataset.transfer} request received · Operations engaged.`);
+          });
+        });
+
+        document.getElementById("optimizeItinerary").addEventListener("click", optimizeItinerary);
+
+        document.getElementById("sendChat").addEventListener("click", () => {
+          const input = document.getElementById("chatInput");
+          const value = input.value.trim();
+          if (!value) return;
+          addChatMessage(value, "guest");
+          input.value = "";
+          setTimeout(() => {
+            addChatMessage(
+              "Considering it done. I will align the details and share confirmations shortly.",
+              "concierge"
+            );
+          }, 1200);
+        });
+
+        document.getElementById("chatInput").addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            document.getElementById("sendChat").click();
+          }
+        });
+
+        document.getElementById("wellnessForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+          showToast("Wellness atelier request submitted · Therapist preparing preferences.");
+          event.target.reset();
+        });
+
+        document.getElementById("curateMenu").addEventListener("click", () => {
+          showToast("Chef notified · Tailored degustation concept in progress.");
+        });
+
+        document.querySelectorAll("button[data-ambience]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const ambience = button.dataset.ambience;
+            document.getElementById(
+              "ambienceStatus"
+            ).textContent = `The suite now reflects "${ambience}" with tailored lighting, curated scent, and harmonized soundscape.`;
+            showToast(`${ambience} ambience activating · Butler updating suite.`);
+          });
+        });
+
+        const requestModal = document.getElementById("requestModal");
+        document.getElementById("openRequestModal").addEventListener("click", () => {
+          requestModal.classList.remove("hidden");
+          requestModal.classList.add("flex");
+        });
+
+        document.getElementById("closeRequestModal").addEventListener("click", () => {
+          requestModal.classList.add("hidden");
+          requestModal.classList.remove("flex");
+        });
+
+        document.getElementById("requestForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+          requestModal.classList.add("hidden");
+          requestModal.classList.remove("flex");
+          showToast("Concierge request transmitted · Awaiting confirmation.");
+          event.target.reset();
+        });
+
+        document.getElementById("callConciergeBtn").addEventListener("click", () => {
+          showToast("Direct line connecting · Marina will join momentarily.");
+        });
+
+        document.addEventListener("click", (event) => {
+          if (event.target === requestModal) {
+            requestModal.classList.add("hidden");
+            requestModal.classList.remove("flex");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
